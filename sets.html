@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сеты - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1563612116629-301d5a6d7b9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category h2 {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .item-desc {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .set-info {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            background: #d4af37;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* Анимация предложения сетов */
+        .set-offer {
+            text-align: center;
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            animation: setGlow 3s ease-in-out infinite;
+            color: black;
+            font-weight: bold;
+        }
+
+        @keyframes setGlow {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(212, 175, 55, 0.4);
+            }
+            50% { 
+                transform: scale(1.03);
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+            }
+        }
+
+        /* Анимация сборки сетов в самом низу страницы */
+        .set-building-animation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .set-piece {
+            position: absolute;
+            bottom: 0;
+            font-size: 24px;
+            animation: buildSet 5s ease-in-out infinite;
+        }
+
+        @keyframes buildSet {
+            0% {
+                transform: translateY(100px) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="index222.html">Главная</a></li>
+            <li class="has-dropdown">
+                <a href="#">Меню</a>
+                <ul class="dropdown">
+                    <li><a href="menu.html">Все роллы</a></li>
+                    <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                    <li><a href="sets.html">Сеты</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">JS</a>
+                <ul class="dropdown">
+                    <li><a href="location.html">Геолокация</a></li>
+                    <li><a href="fetch.html">Fetch API</a></li>
+                    <li><a href="xml-music.html">XML Меню</a></li>
+                    <li><a href="background.html">Смена фона</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">О нас</a></li>
+            <li class="has-dropdown">
+                <a href="#">Аккаунт</a>
+                <ul class="dropdown">
+                    <li><a href="registration.html">Регистрация</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                </ul>
+            </li>
+            <li><a href="cart.html">🛒 Корзина</a></li>
+        </ul>
+    </nav>
+
+    <div class="menu-container">
+        <h1 style="text-align: center; color: #d4af37; margin-bottom: 40px;">📦 СЕТЫ</h1>
+        
+        <div class="menu-category">
+            <h2>🦅 Сеты "Ястреб"</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Ястреб"</span>
+                        <span class="item-price">1200₽</span>
+                    </div>
+                    <div class="item-desc">Филадельфия, Калифорния, Унаги-дракон, Аляска (25 шт)</div>
+                    <div class="set-info">🎯 Самый популярный сет</div>
+                    <img src="images/сет ЯСТРЕБ.jpg" alt="Фото Сета Ястреб" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Ястреб', 1200)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Скорость"</span>
+                        <span class="item-price">800₽</span>
+                    </div>
+                    <div class="item-desc">Калифорния, Спайси тунец, Кимоно (15 шт)</div>
+                    <div class="set-info">⚡ Быстрый и вкусный</div>
+                    <img src="images/сет скорость.jpg" alt="Фото Сета Скорость" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Скорость', 800)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Премиум"</span>
+                        <span class="item-price">1800₽</span>
+                    </div>
+                    <div class="item-desc">Унаги-дракон, Лобстер, Тайгер, Сёмга терияки (30 шт)</div>
+                    <div class="set-info">🌟 Для настоящих гурманов</div>
+                    <img src="images/Премиум.jpg" alt="Фото Сета Премиум" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Премиум', 1800)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>🔥 Горячие сеты</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Огненный"</span>
+                        <span class="item-price">1100₽</span>
+                    </div>
+                    <div class="item-desc">Тайгер, Спайси чикен, Унаги-дракон, Спайси тунец (20 шт)</div>
+                    <div class="set-info">🌶️ Для любителей острого</div>
+                    <img src="images/огненный.jpg" alt="Фото Сета Огненный" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Огненный', 1100)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Запечённый"</span>
+                        <span class="item-price">1300₽</span>
+                    </div>
+                    <div class="item-desc">Унаги-дракон, Тайгер, Лобстер, Сёмга терияки (24 шт)</div>
+                    <div class="set-info">🍤 Только запечённые роллы</div>
+                    <img src="images/сет запечённый.jpg" alt="Фото Сета Запечённый" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Запечённый', 1300)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>👨‍👩‍👧‍👦 Семейные сеты</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Семейный сет</span>
+                        <span class="item-price">1200₽</span>
+                    </div>
+                    <div class="item-desc">Филадельфия, Калифорния, Унаги-дракон, Тайгер, Аляска (40 шт)</div>
+                    <div class="set-info">👪 Идеально для семьи</div>
+                    <img src="images/семейный сет.jpg" alt="Фото Семейного сета" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Семейный сет', 1200)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сет "Друзья"</span>
+                        <span class="item-price">1000₽</span>
+                    </div>
+                    <div class="item-desc">Разные роллы на любой вкус (35 шт) + соусы</div>
+                    <div class="set-info">🎉 Для компании друзей</div>
+                    <img src="images/сет друзья.jpg" alt="Фото Сета Друзья" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сет Друзья', 1000)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Анимация предложения сетов -->
+        <div class="set-offer">
+            <h3>📦 ВЫГОДНЫЕ СЕТЫ!</h3>
+            <p>Сеты экономят до 25% compared с отдельными заказами! 💰</p>
+        </div>
+    </div>
+
+    <!-- Анимация сборки сетов в самом низу страницы -->
+    <div class="set-building-animation">
+        <div class="set-piece" style="left: 10%; animation-delay: 0s;">🍣</div>
+        <div class="set-piece" style="left: 30%; animation-delay: 1s;">🍙</div>
+        <div class="set-piece" style="left: 50%; animation-delay: 2s;">🐟</div>
+        <div class="set-piece" style="left: 70%; animation-delay: 3s;">🦐</div>
+        <div class="set-piece" style="left: 90%; animation-delay: 4s;">🍤</div>
+        <div class="set-piece" style="left: 20%; animation-delay: 0.5s;">🎌</div>
+        <div class="set-piece" style="left: 40%; animation-delay: 1.5s;">🔥</div>
+        <div class="set-piece" style="left: 60%; animation-delay: 2.5s;">🥢</div>
+        <div class="set-piece" style="left: 80%; animation-delay: 3.5s;">📦</div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`🎉 ${name} добавлен в корзину!\n💵 Цена: ${price}₽`);
+        }
+    </script>
+</body>
+</html>

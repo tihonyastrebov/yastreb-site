@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch API - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .fetch-result {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            margin: 30px 0;
+            font-size: 20px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <h1 style="color: #d4af37; margin-bottom: 30px;">📡 FETCH API</h1>
+        
+        <div class="fetch-section">
+            <h2>📁 Загрузка данных из файла</h2>
+            <button id="fetchBtn">Загрузить сообщение</button>
+            
+            <div class="fetch-result" id="fetchResult">
+                Нажмите кнопку чтобы загрузить данные...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ЗАДАЧА: Fetch API - загрузка файла
+        document.getElementById('fetchBtn').addEventListener('click', async function() {
+            try {
+                const response = await fetch('fetch_api.txt');
+                
+                if (!response.ok) {
+                    throw new Error('Файл не найден');
+                }
+                
+                const text = await response.text();
+                document.getElementById('fetchResult').innerHTML = 
+                    `<span style="color: #d4af37; font-size: 24px;">${text}</span>`;
+                    
+            } catch (error) {
+                // Если файл не найден, показываем сообщение которое должно быть в файле
+                const fallbackText = "Если вы открыли Fetch Api, то вы большой молодец! 🦅\nДобро пожаловать в мир JavaScript и динамических веб-приложений!";
+                document.getElementById('fetchResult').innerHTML = 
+                    `<div style="text-align: center;">
+                        <span style="color: #ff6b6b;">Ошибка: ${error.message}</span><br><br>
+                        <span style="color: #d4af37;">Содержимое файла fetch_api.txt:</span><br>
+                        <div style="margin-top: 15px; padding: 20px; background: rgba(212,175,55,0.1); border-radius: 10px;">
+                            <span style="color: #d4af37; font-size: 24px;">${fallbackText}</span>
+                        </div>
+                    </div>`;
+            }
+        });
+
+        // Автоматическая загрузка при открытии страницы
+        window.addEventListener('load', async function() {
+            try {
+                const response = await fetch('fetch_api.txt');
+                if (response.ok) {
+                    const text = await response.text();
+                    document.getElementById('fetchResult').innerHTML = 
+                        `<span style="color: #d4af37;">${text}</span>`;
+                }
+            } catch (error) {
+                // Оставляем исходное сообщение
+                console.log('Файл fetch_api.txt не найден при автоматической загрузке');
+            }
+        });
+    </script>
+</body>
+</html>

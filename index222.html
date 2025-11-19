@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Ястребов Тихон">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ястреб - Доставка суши</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 0 20px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-list li {
+            position: relative;
+        }
+
+        .nav-list a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 20px 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-list a:hover {
+            background-color: #d4af37;
+            color: black;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+        }
+
+        .nav-list li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .has-dropdown > a::after {
+            content: " ▼";
+            font-size: 0.8em;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 150px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: black;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <div class="hero">
+        <h1>ЯСТРЕБ 🦅</h1>
+        <p>Быстрее ветра! Доставляем суши за 30 минут</p>
+        <a href="menu.html" class="btn">Смотреть меню</a>
+        <a href="registration.html" class="btn">Стать ястребом</a>
+    </div>
+</body>
+</html>

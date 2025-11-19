@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1565299585323-38174bb430f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; width: 100%; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .login-form {
+            background: rgba(0,0,0,0.8);
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register-link a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <form class="login-form">
+        <h2 class="form-title">ВОЙТИ В СТАЮ 🦅</h2>
+        
+        <div class="form-group">
+            <input type="email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group">
+            <input type="password" placeholder="Пароль" required>
+        </div>
+
+        <button type="submit" class="submit-btn">ВЗЛЕТЕТЬ!</button>
+        
+        <div class="register-link">
+            <p>Нет аккаунта? <a href="registration.html">Присоединиться к стае</a></p>
+        </div>
+    </form>
+</body>
+</html>

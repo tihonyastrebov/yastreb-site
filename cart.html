@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .cart-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .cart-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: #d4af37;
+            color: black;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            background: #ffd700;
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .remove-btn:hover {
+            background: #ff5252;
+        }
+
+        .cart-total {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .checkout-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="index222.html">Главная</a></li>
+            <li class="has-dropdown">
+                <a href="#">Меню</a>
+                <ul class="dropdown">
+                    <li><a href="menu.html">Все роллы</a></li>
+                    <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                    <li><a href="sets.html">Сеты</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">JS</a>
+                <ul class="dropdown">
+                    <li><a href="location.html">Геолокация</a></li>
+                    <li><a href="fetch.html">Fetch API</a></li>
+                    <li><a href="xml-music.html">XML Меню</a></li>
+                    <li><a href="background.html">Смена фона</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">О нас</a></li>
+            <li class="has-dropdown">
+                <a href="#">Аккаунт</a>
+                <ul class="dropdown">
+                    <li><a href="registration.html">Регистрация</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                </ul>
+            </li>
+            <li><a href="cart.html">🛒 Корзина</a></li>
+        </ul>
+    </nav>
+
+    <div class="cart-container">
+        <h1 style="text-align: center; color: #d4af37; margin-bottom: 30px;">🛒 КОРЗИНА</h1>
+        
+        <div id="cartItems">
+            <!-- Товары будут добавляться сюда -->
+        </div>
+
+        <div id="emptyCart" class="empty-cart">
+            <p>Ваша корзина пуста</p>
+            <p>😔 Добавьте что-нибудь вкусненькое!</p>
+            <a href="menu.html" class="continue-shopping">🍣 Перейти к меню</a>
+        </div>
+
+        <div id="cartTotal" class="cart-total" style="display: none;">
+            <p>Итого: <span id="totalAmount">0</span>₽</p>
+        </div>
+
+        <a href="checkout.html" id="checkoutBtn" class="checkout-btn" style="display: none;">💳 ПЕРЕЙТИ К ОФОРМЛЕНИЮ ЗАКАЗА</a>
+    </div>
+
+    <script>
+        // Функция для загрузки корзины из localStorage
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const totalAmount = document.getElementById('totalAmount');
+
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartTotal.style.display = 'block';
+            checkoutBtn.style.display = 'block';
+
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">${item.price}₽ × ${item.quantity} = ${item.price * item.quantity}₽</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">🗑️ Удалить</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            totalAmount.textContent = total;
+        }
+
+        // Функция для изменения количества
+        function changeQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        // Функция для удаления из корзины
+        function removeFromCart(index) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        // Загружаем корзину при загрузке страницы
+        window.addEventListener('load', loadCart);
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>XML Меню - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .menu-table th, .menu-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .menu-table th {
+            background: rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .menu-table tr:hover {
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
+
+        .item-details {
+            background: rgba(212, 175, 55, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #d4af37;
+            display: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .food-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 20px;
+            color: #d4af37;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <h1 style="color: #d4af37; text-align: center; margin-bottom: 30px;">🍣 XML МЕНЮ ЯСТРЕБА</h1>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button id="loadXMLBtn">Загрузить меню из XML</button>
+        </div>
+
+        <div class="status-message" id="statusMessage">
+            Нажмите кнопку чтобы загрузить меню...
+        </div>
+
+        <div id="menuContent">
+            <!-- Данные загрузятся через XML -->
+        </div>
+
+        <div class="item-details" id="itemDetails">
+            <!-- Детали блюда появятся здесь -->
+        </div>
+    </div>
+
+    <script>
+        // Упрощенная версия XML данных
+        const xmlData = `<?xml version="1.0" encoding="UTF-8"?>
+        <menu>
+            <category name="Классические роллы">
+                <item>
+                    <name>Филадельфия</name>
+                    <price>450</price>
+                    <weight>250г</weight>
+                    <pieces>8</pieces>
+                    <ingredients>Лосось, сливочный сыр, огурец, авокадо</ingredients>
+                    <description>Классика японской кухни с нежным лососем</description>
+                    <spiciness>0</spiciness>
+                    <icon>🍣</icon>
+                </item>
+                <item>
+                    <name>Калифорния</name>
+                    <price>380</price>
+                    <weight>240г</weight>
+                    <pieces>8</pieces>
+                    <ingredients>Краб-микс, авокадо, огурец, икра тобико</ingredients>
+                    <description>Популярные роллы с хрустящей икрой</description>
+                    <spiciness>0</spiciness>
+                    <icon>🦀</icon>
+                </item>
+            </category>
+            <category name="Горячие роллы">
+                <item>
+                    <name>Унаги-дракон</name>
+                    <price>520</price>
+                    <weight>280г</weight>
+                    <pieces>6</pieces>
+                    <ingredients>Угорь, сливочный сыр, авокадо, соус унаги</ingredients>
+                    <description>Запечённые роллы с нежным угрем</description>
+                    <spiciness>1</spiciness>
+                    <icon>🐉</icon>
+                </item>
+            </category>
+        </menu>`;
+
+        function loadXML() {
+            try {
+                document.getElementById('statusMessage').textContent = 'Загружаем меню...';
+                
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlData, "text/xml");
+
+                // Проверяем ошибки парсинга
+                const parseError = xmlDoc.getElementsByTagName("parsererror")[0];
+                if (parseError) {
+                    throw new Error('Ошибка парсинга XML: ' + parseError.textContent);
+                }
+
+                const categories = xmlDoc.getElementsByTagName('category');
+                const menuContent = document.getElementById('menuContent');
+                menuContent.innerHTML = '';
+
+                if (categories.length === 0) {
+                    throw new Error('Категории не найдены в XML');
+                }
+
+                for (let i = 0; i < categories.length; i++) {
+                    const category = categories[i];
+                    const categoryName = category.getAttribute('name');
+                    
+                    const categorySection = document.createElement('div');
+                    categorySection.className = 'category-section';
+                    
+                    const categoryTitle = document.createElement('h2');
+                    categoryTitle.className = 'category-title';
+                    categoryTitle.textContent = categoryName;
+                    categorySection.appendChild(categoryTitle);
+
+                    const table = document.createElement('table');
+                    table.className = 'menu-table';
+                    
+                    table.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>Иконка</th>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th>Вес</th>
+                                <th>Штук</th>
+                                <th>Острота</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-${i}">
+                        </tbody>
+                    `;
+
+                    const items = category.getElementsByTagName('item');
+                    const tbody = table.querySelector(`#tbody-${i}`);
+
+                    for (let j = 0; j < items.length; j++) {
+                        const item = items[j];
+                        const row = document.createElement('tr');
+                        
+                        const name = item.getElementsByTagName('name')[0].textContent;
+                        const price = item.getElementsByTagName('price')[0].textContent;
+                        const weight = item.getElementsByTagName('weight')[0].textContent;
+                        const pieces = item.getElementsByTagName('pieces')[0].textContent;
+                        const spiciness = item.getElementsByTagName('spiciness')[0].textContent;
+                        const icon = item.getElementsByTagName('icon')[0].textContent;
+                        
+                        row.innerHTML = `
+                            <td>
+                                <div class="food-icon">${icon}</div>
+                            </td>
+                            <td><strong>${name}</strong></td>
+                            <td>${price}₽</td>
+                            <td>${weight}</td>
+                            <td>${pieces} шт</td>
+                            <td>${getSpicinessStars(spiciness)}</td>
+                        `;
+                        
+                        // Добавляем обработчик клика для показа деталей
+                        row.addEventListener('click', function() {
+                            showItemDetails(item);
+                        });
+                        
+                        tbody.appendChild(row);
+                    }
+
+                    categorySection.appendChild(table);
+                    menuContent.appendChild(categorySection);
+                }
+
+                document.getElementById('statusMessage').textContent = `Меню загружено! Найдено ${categories.length} категорий`;
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                document.getElementById('statusMessage').innerHTML = 
+                    `<span style="color: #ff6b6b;">Ошибка: ${error.message}</span>`;
+            }
+        }
+
+        function getSpicinessStars(level) {
+            const stars = '🌶️'.repeat(parseInt(level));
+            return stars || '➖';
+        }
+
+        function showItemDetails(item) {
+            const detailsDiv = document.getElementById('itemDetails');
+            const name = item.getElementsByTagName('name')[0].textContent;
+            const price = item.getElementsByTagName('price')[0].textContent;
+            const weight = item.getElementsByTagName('weight')[0].textContent;
+            const pieces = item.getElementsByTagName('pieces')[0].textContent;
+            const ingredients = item.getElementsByTagName('ingredients')[0].textContent;
+            const description = item.getElementsByTagName('description')[0].textContent;
+            const spiciness = item.getElementsByTagName('spiciness')[0].textContent;
+            const icon = item.getElementsByTagName('icon')[0].textContent;
+            
+            detailsDiv.innerHTML = `
+                <h3 style="color: #d4af37; margin-bottom: 15px;">${icon} ${name}</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <p><strong>💵 Цена:</strong> ${price}₽</p>
+                        <p><strong>⚖️ Вес:</strong> ${weight}</p>
+                        <p><strong>🔢 Количество:</strong> ${pieces} шт</p>
+                        <p><strong>🌶️ Острота:</strong> ${getSpicinessStars(spiciness)}</p>
+                    </div>
+                    <div>
+                        <p><strong>🍴 Ингредиенты:</strong></p>
+                        <p style="font-size: 14px; color: #ccc;">${ingredients}</p>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-style: italic; color: #d4af37;">${description}</p>
+                <button onclick="addToCart('${name}', ${price})" style="margin-top: 15px;">🛒 Добавить в корзину</button>
+            `;
+            detailsDiv.style.display = 'block';
+        }
+
+        function addToCart(name, price) {
+            alert(`🎉 ${name} добавлен в корзину!\n💵 Сумма: ${price}₽`);
+        }
+
+        // Назначаем обработчики
+        document.getElementById('loadXMLBtn').addEventListener('click', loadXML);
+
+        // Автоматическая загрузка при открытии страницы
+        window.addEventListener('load', function() {
+            document.getElementById('statusMessage').textContent = 'Страница загружена. Нажмите кнопку для загрузки меню.';
+        });
+    </script>
+</body>
+</html>

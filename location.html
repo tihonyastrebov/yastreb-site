@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Геолокация - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background-color 0.5s;
+        }
+        
+        /* ✅ ИСПРАВЛЕННАЯ НАВИГАЦИЯ */
+        .navbar { 
+            background-color: rgba(0,0,0,0.8); 
+            padding: 0 20px; 
+            position: relative;
+            z-index: 1000;  /* Навигация поверх всего */
+        }
+        .nav-list { 
+            list-style: none; 
+            display: flex; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            position: relative;
+        }
+        .nav-list li { 
+            position: relative; 
+        }
+        .nav-list a { 
+            display: block; 
+            color: white; 
+            text-decoration: none; 
+            padding: 20px 25px; 
+            transition: all 0.3s; 
+        }
+        .nav-list a:hover { 
+            background-color: #d4af37; 
+            color: black; 
+        }
+        .dropdown { 
+            position: absolute; 
+            top: 100%; 
+            left: 0; 
+            background-color: rgba(0,0,0,0.9); 
+            min-width: 200px; 
+            opacity: 0; 
+            visibility: hidden; 
+            transform: translateY(-10px); 
+            transition: all 0.3s; 
+            z-index: 1001;  /* Выпадающее меню поверх навигации */
+        }
+        .nav-list li:hover .dropdown { 
+            opacity: 1; 
+            visibility: visible; 
+            transform: translateY(0); 
+        }
+        .has-dropdown > a::after { 
+            content: " ▼"; 
+            font-size: 0.8em; 
+        }
+
+        /* ✅ ИСПРАВЛЕННАЯ АНИМАЦИЯ СВЕРХУ */
+        .top-animation {
+            height: 100px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            position: relative;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            z-index: 1;  /* Анимация под навигацией */
+        }
+
+        .animate-element {
+            width: 50px;
+            height: 50px;
+            background: #ff6b6b;
+            position: absolute;
+            top: 25px;
+            left: 0;
+            border-radius: 50%;
+            animation: move 3s infinite alternate ease-in-out;
+            z-index: 1;  /* Анимационный элемент тоже под навигацией */
+        }
+
+        @keyframes move {
+            from { left: 0; transform: scale(1); }
+            to { left: calc(100% - 50px); transform: scale(1.2); }
+        }
+
+        /* СТИЛИ ДЛЯ ГЕОЛОКАЦИИ */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        #locationInfo, #coordDisplay {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #d4af37;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .scroll-animation {
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            margin: 30px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .scroll-element {
+            width: 80px;
+            height: 80px;
+            background: #d4af37;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <!-- Анимация сверху - теперь не мешает навигации -->
+    <div class="top-animation">
+        <div class="animate-element"></div>
+    </div>
+
+    <div class="container">
+        <h1 style="color: #d4af37; margin-bottom: 30px;">📍 ГЕОЛОКАЦИЯ ЯСТРЕБА</h1>
+        
+        <!-- Задача 1: Геолокация -->
+        <div class="geo-section">
+            <h2>🛰️ Найти мои координаты</h2>
+            <button id="getLocationBtn">Определить местоположение</button>
+            <div id="locationInfo">Нажмите кнопку чтобы узнать ваши координаты</div>
+        </div>
+
+        <!-- Координаты клика -->
+        <div class="click-section" style="margin-top: 40px;">
+            <h2>🎯 Координаты клика</h2>
+            <button id="showCoordsBtn">Кликните где угодно</button>
+            <div id="coordDisplay">Кликните по кнопке и затем по странице</div>
+        </div>
+
+        <!-- Анимация при прокрутке -->
+        <div class="scroll-animation">
+            <div class="scroll-element" id="scrollElement">🦅</div>
+        </div>
+        <p>Прокручивайте страницу чтобы увидеть анимацию!</p>
+    </div>
+
+    <script>
+        // ЗАДАЧА 1: Геолокация
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+                        document.getElementById('locationInfo').innerHTML = 
+                            `🎯 Ваши координаты: <br>
+                            📍 Широта: ${latitude.toFixed(6)}<br>
+                            📍 Долгота: ${longitude.toFixed(6)}<br>
+                            <small>Мы используем это для точной доставки!</small>`;
+                    },
+                    function(error) {
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                alert('❌ Вы отказали в доступе к геолокации');
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                alert('📡 Информация о местоположении недоступна');
+                                break;
+                            case error.TIMEOUT:
+                                alert('⏰ Истекло время ожидания');
+                                break;
+                            case error.UNKNOWN_ERROR:
+                                alert('❓ Произошла неизвестная ошибка');
+                                break;
+                        }
+                    }
+                );
+            } else {
+                alert('🌐 Ваш браузер не поддерживает Geolocation');
+            }
+        }
+
+        document.getElementById('getLocationBtn').addEventListener('click', getLocation);
+
+        // Координаты клика
+        document.getElementById('showCoordsBtn').addEventListener('click', function(event) {
+            document.getElementById('coordDisplay').textContent = 
+                "Теперь кликните в любом месте страницы...";
+                
+            document.addEventListener('click', function clickHandler(e) {
+                const x = e.clientX;
+                const y = e.clientY;
+                document.getElementById('coordDisplay').textContent = 
+                    `🎯 Координаты клика: X = ${x} px, Y = ${y} px`;
+                document.removeEventListener('click', clickHandler);
+            });
+        });
+
+        // ЗАДАЧА 2: Анимация при прокрутке
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const element = document.getElementById('scrollElement');
+            
+            // Анимация движения и вращения
+            element.style.transform = `
+                translateY(${scrollTop * 0.3}px) 
+                rotate(${scrollTop * 0.5}deg)
+                scale(${1 + scrollTop * 0.001})
+            `;
+            
+            // Изменение цвета при прокрутке
+            const hue = (scrollTop * 0.5) % 360;
+            element.style.backgroundColor = `hsl(${hue}, 70%, 60%)`;
+        });
+    </script>
+</body>
+</html>

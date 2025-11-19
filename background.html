@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Смена фона - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .color-info {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #d4af37;
+            font-size: 18px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border: 3px solid white;
+            border-radius: 10px;
+            margin: 15px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .color-history {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .history-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.2s;
+        }
+
+        .history-color:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <ul class="nav-list">
+        <li><a href="index222.html">Главная</a></li>
+        <li class="has-dropdown">
+            <a href="#">Меню</a>
+            <ul class="dropdown">
+                <li><a href="menu.html">Все роллы</a></li>
+                <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                <li><a href="sets.html">Сеты</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="#">JS</a>
+            <ul class="dropdown">
+                <li><a href="location.html">Геолокация</a></li>
+                <li><a href="fetch.html">Fetch API</a></li>
+                <li><a href="xml-music.html">XML Меню</a></li>
+                <li><a href="background.html">Смена фона</a></li>
+            </ul>
+        </li>
+        <li><a href="about.html">О нас</a></li>
+        <li class="has-dropdown">
+            <a href="#">Аккаунт</a>
+            <ul class="dropdown">
+                <li><a href="registration.html">Регистрация</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+        </li>
+        <li><a href="cart.html">🛒 Корзина</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <h1 style="color: #d4af37; margin-bottom: 30px;">🎨 СМЕНА ФОНА СТРАНИЦЫ</h1>
+        
+        <div class="color-controls">
+            <button id="changeBgBtn">Случайный цвет фона</button>
+            <button id="resetBgBtn">Вернуть оригинальный фон</button>
+        </div>
+
+        <div class="color-info" id="colorInfo">
+            Текущий фон: оригинальный градиент
+        </div>
+
+        <div class="color-box" id="colorBox" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3))">
+            Образец цвета
+        </div>
+
+        <div class="color-history" id="colorHistory">
+            <!-- История цветов появится здесь -->
+        </div>
+    </div>
+
+    <script>
+        // ЗАДАЧА 5: Смена цвета фона
+        const colorNames = {
+            '#FF6B6B': 'Красный коралл',
+            '#4ECDC4': 'Бирюзовый',
+            '#45B7D1': 'Голубой океан',
+            '#96CEB4': 'Мятный',
+            '#FFEAA7': 'Солнечный желтый',
+            '#DDA0DD': 'Сливовый',
+            '#98D8C8': 'Морская пена',
+            '#F7DC6F': 'Золотой песок',
+            '#BB8FCE': 'Лавандовый',
+            '#85C1E9': 'Небесный голубой',
+            '#F8C471': 'Апельсиновый',
+            '#82E0AA': 'Светло-зеленый',
+            '#F1948A': 'Розовый',
+            '#85C1E9': 'Голубой',
+            '#D7BDE2': 'Сиреневый',
+            '#A9DFBF': 'Светло-салатовый',
+            '#F9E79F': 'Кремовый',
+            '#AED6F1': 'Светло-голубой',
+            '#E8DAEF': 'Бледно-фиолетовый',
+            '#ABEBC6': 'Светло-зеленый'
+        };
+
+        let colorHistory = [];
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function changeBackground() {
+            const randomColor = getRandomColor();
+            const colorName = colorNames[randomColor] || 'Пользовательский цвет';
+            
+            // Сохраняем в историю
+            if (!colorHistory.includes(randomColor)) {
+                colorHistory.push(randomColor);
+                updateColorHistory();
+            }
+
+            // Применяем цвет
+            document.body.style.background = randomColor;
+            document.getElementById('colorBox').style.background = randomColor;
+            
+            // Обновляем информацию
+            document.getElementById('colorInfo').innerHTML = `
+                <strong>Текущий фон:</strong> ${colorName}<br>
+                <strong>HEX код:</strong> ${randomColor}<br>
+                <small>${getColorMeaning(randomColor)}</small>
+            `;
+        }
+
+        function resetBackground() {
+            document.body.style.background = '';
+            document.getElementById('colorBox').style.background = '';
+            document.getElementById('colorInfo').innerHTML = 
+                'Текущий фон: оригинальный градиент';
+        }
+
+        function getColorMeaning(color) {
+            const meanings = {
+                '#FF6B6B': '💖 Энергия, страсть, любовь',
+                '#4ECDC4': '🌊 Спокойствие, гармония, свежесть', 
+                '#45B7D1': '🚀 Надёжность, доверие, мир',
+                '#96CEB4': '🌿 Природа, рост, здоровье',
+                '#FFEAA7': '☀️ Оптимизм, радость, интеллект'
+            };
+            return meanings[color] || '🎨 Уникальный и особенный цвет';
+        }
+
+        function updateColorHistory() {
+            const historyContainer = document.getElementById('colorHistory');
+            historyContainer.innerHTML = '<strong>История цветов:</strong><br>';
+            
+            colorHistory.slice(-10).forEach(color => {
+                const colorDiv = document.createElement('div');
+                colorDiv.className = 'history-color';
+                colorDiv.style.background = color;
+                colorDiv.title = `${color} - ${colorNames[color] || 'Пользовательский'}`;
+                colorDiv.addEventListener('click', function() {
+                    document.body.style.background = color;
+                    document.getElementById('colorBox').style.background = color;
+                    document.getElementById('colorInfo').innerHTML = `
+                        <strong>Текущий фон:</strong> ${colorNames[color] || 'Пользовательский цвет'}<br>
+                        <strong>HEX код:</strong> ${color}
+                    `;
+                });
+                historyContainer.appendChild(colorDiv);
+            });
+        }
+
+        document.getElementById('changeBgBtn').addEventListener('click', changeBackground);
+        document.getElementById('resetBgBtn').addEventListener('click', resetBackground);
+
+        // Добавляем быстрые кнопки для популярных цветов
+        window.addEventListener('load', function() {
+            const quickColors = ['#FF6B6B', '#4ECDC4', '#96CEB4', '#FFEAA7', '#DDA0DD'];
+            const quickContainer = document.createElement('div');
+            quickContainer.style.marginTop = '20px';
+            quickContainer.innerHTML = '<strong>Быстрые цвета:</strong><br>';
+            
+            quickColors.forEach(color => {
+                const btn = document.createElement('button');
+                btn.textContent = colorNames[color];
+                btn.style.background = color;
+                btn.style.color = '#000';
+                btn.style.padding = '8px 15px';
+                btn.style.margin = '5px';
+                btn.style.fontSize = '14px';
+                
+                btn.addEventListener('click', function() {
+                    document.body.style.background = color;
+                    document.getElementById('colorBox').style.background = color;
+                    document.getElementById('colorInfo').innerHTML = `
+                        <strong>Текущий фон:</strong> ${colorNames[color]}<br>
+                        <strong>HEX код:</strong> ${color}<br>
+                        <small>${getColorMeaning(color)}</small>
+                    `;
+                    
+                    if (!colorHistory.includes(color)) {
+                        colorHistory.push(color);
+                        updateColorHistory();
+                    }
+                });
+                
+                quickContainer.appendChild(btn);
+            });
+            
+            document.querySelector('.color-controls').appendChild(quickContainer);
+        });
+    </script>
+</body>
+</html>

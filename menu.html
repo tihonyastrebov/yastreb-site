@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все роллы - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category h2 {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .item-desc {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            background: #d4af37;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* Анимация внизу страницы - Бегущая строка */
+        .running-sushi {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(212, 175, 55, 0.9);
+            padding: 10px 0;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .sushi-track {
+            display: flex;
+            animation: runSushi 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .sushi-item {
+            display: inline-block;
+            font-size: 24px;
+            margin: 0 20px;
+            animation: bounceSushi 2s ease-in-out infinite;
+        }
+
+        .sushi-item:nth-child(2n) {
+            animation-delay: 0.5s;
+        }
+
+        .sushi-item:nth-child(3n) {
+            animation-delay: 1s;
+        }
+
+        @keyframes runSushi {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes bounceSushi {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Анимация пульсирующего сообщения */
+        .special-offer {
+            text-align: center;
+            background: rgba(212, 175, 55, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            animation: pulseOffer 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseOffer {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(212, 175, 55, 0.4);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="index222.html">Главная</a></li>
+            <li class="has-dropdown">
+                <a href="#">Меню</a>
+                <ul class="dropdown">
+                    <li><a href="menu.html">Все роллы</a></li>
+                    <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                    <li><a href="sets.html">Сеты</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">JS</a>
+                <ul class="dropdown">
+                    <li><a href="location.html">Геолокация</a></li>
+                    <li><a href="fetch.html">Fetch API</a></li>
+                    <li><a href="xml-music.html">XML Меню</a></li>
+                    <li><a href="background.html">Смена фона</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">О нас</a></li>
+            <li class="has-dropdown">
+                <a href="#">Аккаунт</a>
+                <ul class="dropdown">
+                    <li><a href="registration.html">Регистрация</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                </ul>
+            </li>
+            <li><a href="cart.html">🛒 Корзина</a></li>
+        </ul>
+    </nav>
+
+    <div class="menu-container">
+        <h1 style="text-align: center; color: #d4af37; margin-bottom: 40px;">🍣 ВСЕ РОЛЛЫ</h1>
+        
+        <div class="menu-category">
+            <h2>🎌 Классические роллы</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Филадельфия</span>
+                        <span class="item-price">450₽</span>
+                    </div>
+                    <div class="item-desc">Лосось, сливочный сыр, огурец, авокадо</div>
+                    <img src="images/филадельфия.jpg" alt="Фото Филадельфии" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Филадельфия', 450)">🛒 В корзину</button>
+                </div>  
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Калифорния</span>
+                        <span class="item-price">380₽</span>
+                    </div>
+                    <div class="item-desc">Краб-микс, авокадо, огурец, икра</div>
+                    <img src="images/kaliforniya.jpg" alt="Фото Калифорнии" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Калифорния', 380)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Аляска</span>
+                        <span class="item-price">420₽</span>
+                    </div>
+                    <div class="item-desc">Лосось, огурец, авокадо, кунжут</div>
+                    <img src="images/аляска.jpg" alt="Фото Аляски" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Аляска', 420)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>🔥 Запечённые роллы</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Унаги-дракон</span>
+                        <span class="item-price">520₽</span>
+                    </div>
+                    <div class="item-desc">Угорь, сливочный сыр, авокадо, соус унаги</div>
+                    <img src="images/унаги-дракон.jpg" alt="Фото Унаги-дракона" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Унаги-дракон', 520)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Тайгер</span>
+                        <span class="item-price">480₽</span>
+                    </div>
+                    <div class="item-desc">Тигровая креветка, сыр, спайси соус</div>
+                    <img src="images/тайгер.jpg" alt="Фото Тайгера" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Тайгер', 480)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>🌶️ Острые роллы</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Спайси тунец</span>
+                        <span class="item-price">460₽</span>
+                    </div>
+                    <div class="item-desc">Тунец, острый соус, огурец, лук</div>
+                    <img src="images/спайс с тунцом.jpg" alt="Фото Спайси тунца" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Спайси тунец', 460)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Кимоно</span>
+                        <span class="item-price">440₽</span>
+                    </div>
+                    <div class="item-desc">Лосось, острый майонез, огурец, кунжут</div>
+                    <img src="images/кимоно.jpg" alt="Фото Кимоно" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Кимоно', 440)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Анимация внизу контейнера -->
+        <div class="special-offer">
+            <h3>🎉 Специальное предложение!</h3>
+            <p>При заказе от 1500₽ - доставка бесплатно! 🚗💨</p>
+        </div>
+    </div>
+
+    <!-- Анимация бегущей строки в самом низу страницы -->
+    <div class="running-sushi">
+        <div class="sushi-track">
+            <span class="sushi-item">🍣</span>
+            <span class="sushi-item">🍙</span>
+            <span class="sushi-item">🥢</span>
+            <span class="sushi-item">🐟</span>
+            <span class="sushi-item">🦐</span>
+            <span class="sushi-item">🍤</span>
+            <span class="sushi-item">🎌</span>
+            <span class="sushi-item">🔥</span>
+            <span class="sushi-item">🍣</span>
+            <span class="sushi-item">🍙</span>
+            <span class="sushi-item">🥢</span>
+            <span class="sushi-item">🐟</span>
+            <span class="sushi-item">🦐</span>
+            <span class="sushi-item">🍤</span>
+            <span class="sushi-item">🎌</span>
+            <span class="sushi-item">🔥</span>
+        </div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`🎉 ${name} добавлен в корзину!\n💵 Цена: ${price}₽`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Горячие роллы - Ястреб</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1583623025817-18020e4fdf3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar { background-color: rgba(0,0,0,0.8); padding: 0 20px; }
+        .nav-list { list-style: none; display: flex; max-width: 1200px; margin: 0 auto; }
+        .nav-list li { position: relative; }
+        .nav-list a { display: block; color: white; text-decoration: none; padding: 20px 25px; transition: all 0.3s; }
+        .nav-list a:hover { background-color: #d4af37; color: black; }
+        .dropdown { position: absolute; top: 100%; left: 0; background-color: rgba(0,0,0,0.9); min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .nav-list li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+        .has-dropdown > a::after { content: " ▼"; font-size: 0.8em; }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category h2 {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .item-desc {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            background: #d4af37;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* Анимация горячего предложения */
+        .hot-offer {
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            animation: hotPulse 2s ease-in-out infinite;
+            color: black;
+            font-weight: bold;
+        }
+
+        @keyframes hotPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(255, 107, 107, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 25px rgba(255, 107, 107, 0.8);
+            }
+        }
+
+        /* Анимация огня в самом низу страницы */
+        .fire-animation-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .fire-flame {
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to top, 
+                rgba(255, 100, 0, 0.8) 0%,
+                rgba(255, 200, 0, 0.6) 30%,
+                rgba(255, 255, 0, 0.4) 70%,
+                transparent 100%
+            );
+            border-radius: 50% 50% 20% 20%;
+            animation: flameFlicker 2s ease-in-out infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { 
+                transform: scaleY(1) translateY(0);
+                opacity: 0.7;
+            }
+            25% { 
+                transform: scaleY(1.2) translateY(-5px);
+                opacity: 1;
+            }
+            50% { 
+                transform: scaleY(0.8) translateY(0);
+                opacity: 0.5;
+            }
+            75% { 
+                transform: scaleY(1.1) translateY(-3px);
+                opacity: 0.9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="index222.html">Главная</a></li>
+            <li class="has-dropdown">
+                <a href="#">Меню</a>
+                <ul class="dropdown">
+                    <li><a href="menu.html">Все роллы</a></li>
+                    <li><a href="hot-rolls.html">Горячие роллы</a></li>
+                    <li><a href="sets.html">Сеты</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">JS</a>
+                <ul class="dropdown">
+                    <li><a href="location.html">Геолокация</a></li>
+                    <li><a href="fetch.html">Fetch API</a></li>
+                    <li><a href="xml-music.html">XML Меню</a></li>
+                    <li><a href="background.html">Смена фона</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">О нас</a></li>
+            <li class="has-dropdown">
+                <a href="#">Аккаунт</a>
+                <ul class="dropdown">
+                    <li><a href="registration.html">Регистрация</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                </ul>
+            </li>
+            <li><a href="cart.html">🛒 Корзина</a></li>
+        </ul>
+    </nav>
+
+    <div class="menu-container">
+        <h1 style="text-align: center; color: #d4af37; margin-bottom: 40px;">🔥 ГОРЯЧИЕ РОЛЛЫ</h1>
+        
+        <div class="menu-category">
+            <h2>🍤 Запечённые с морепродуктами</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Унаги-дракон</span>
+                        <span class="item-price">520₽</span>
+                    </div>
+                    <div class="item-desc">Угорь, сливочный сыр, авокадо, соус унаги</div>
+                    <img src="images/унаги-дракон.jpg" alt="Фото Унаги-дракона" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Унаги-дракон', 520)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Тайгер</span>
+                        <span class="item-price">480₽</span>
+                    </div>
+                    <div class="item-desc">Тигровая креветка, сыр, спайси соус</div>
+                    <img src="images/тайгер.jpg" alt="Фото Тайгера" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Тайгер', 480)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Лобстер</span>
+                        <span class="item-price">580₽</span>
+                    </div>
+                    <div class="item-desc">Лобстер, сливочный сыр, спайси соус</div>
+                    <img src="images/лобстер.jpg" alt="Фото Лобстера" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Лобстер', 580)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>🐟 Запечённые с рыбой</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Сёмга терияки</span>
+                        <span class="item-price">490₽</span>
+                    </div>
+                    <div class="item-desc">Сёмга, соус терияки, кунжут, зелёный лук</div>
+                    <img src="images/сёмги терияки.jpg" alt="Фото Сёмги терияки" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Сёмга терияки', 490)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Тунец гриль</span>
+                        <span class="item-price">510₽</span>
+                    </div>
+                    <div class="item-desc">Тунец, сыр, соус гриль, лук</div>
+                    <img src="images/тунец гриль.jpg" alt="Фото Тунца гриль" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Тунец гриль', 510)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>🍗 Запечённые с курицей</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Чикен терияки</span>
+                        <span class="item-price">420₽</span>
+                    </div>
+                    <div class="item-desc">Курица, соус терияки, кунжут, лук</div>
+                    <img src="images/Teriyaki-chiken-roll.jpg" alt="Фото Чикен терияки" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Чикен терияки', 420)">🛒 В корзину</button>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-name">Спайси чикен</span>
+                        <span class="item-price">440₽</span>
+                    </div>
+                    <div class="item-desc">Курица, острый соус, сыр, перец</div>
+                    <img src="images/спайси чикен.jpg" alt="Фото Спайси чикен" class="item-image">
+                    <button class="add-to-cart-btn" onclick="addToCart('Спайси чикен', 440)">🛒 В корзину</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Анимация горячего предложения -->
+        <div class="hot-offer">
+            <h3>🔥 ГОРЯЧЕЕ ПРЕДЛОЖЕНИЕ!</h3>
+            <p>Все горячие роллы со скидкой 15% сегодня! 🎯</p>
+        </div>
+    </div>
+
+    <!-- Анимация огня в самом низу страницы -->
+    <div class="fire-animation-bottom">
+        <div class="fire-flame"></div>
+        <div class="fire-flame" style="animation-delay: 0.5s;"></div>
+        <div class="fire-flame" style="animation-delay: 1s;"></div>
+        <div class="fire-flame" style="animation-delay: 1.5s;"></div>
+        <div class="fire-flame" style="animation-delay: 0.2s;"></div>
+        <div class="fire-flame" style="animation-delay: 0.7s;"></div>
+        <div class="fire-flame" style="animation-delay: 1.2s;"></div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`🎉 ${name} добавлен в корзину!\n💵 Цена: ${price}₽`);
+        }
+    </script>
+</body>
+</html>
